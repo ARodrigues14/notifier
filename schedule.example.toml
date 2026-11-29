@@ -1,0 +1,43 @@
+# Reminders for `notifier daemon schedule.toml`.
+# Edit the file while the daemon runs and it reloads automatically.
+#
+# Every [[job]] needs exactly one trigger:
+#   every = "1h"                  repeat at an interval
+#   daily = 09:45                 at a time of day (TOML time or "9:45am")
+#   at    = 2026-11-03T15:00:00   once (TOML datetime or "2026-11-03 15:00")
+# Optional: days, between, count, enabled, plus any notification field:
+#   message, title, priority (1-5 / min..max), tags, click, attach, icon, markdown
+
+[defaults]
+priority = "default"
+
+[[job]]
+name = "Drink water"
+every = "1h"
+between = "09:00-21:00"
+message = "Time for a glass of water."
+tags = ["droplet"]
+
+[[job]]
+name = "Stretch"
+every = "50m"
+days = "weekdays"
+between = "09:00-18:00"
+message = "Stand up and stretch for a minute."
+tags = ["person_cartwheeling"]
+
+[[job]]
+name = "Weekly review"
+daily = 17:30
+days = ["fri"]
+message = "Plan next week and tidy up open tasks."
+priority = "high"
+tags = ["calendar"]
+
+[[job]]
+name = "Dentist"
+at = 2026-11-03T15:00:00
+message = "Dentist appointment in 1 hour."
+priority = "high"
+tags = ["tooth"]
+enabled = false

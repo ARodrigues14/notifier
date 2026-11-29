@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notifier"
+version = "0.1.0"
+description = "Send phone notifications through ntfy: timers, reminders, schedules, command completion and uptime alerts."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+notifier = "notifier.cli:main"
+
+[tool.setuptools]
+packages = ["notifier"]
